@@ -35,4 +35,10 @@ import { mount, getEncodings } from '@appsfortableau/extension-host';
 - `mount(el, options)` returns a viz with `setData`, `setMode`, `configure`, `getSettings` and
   `destroy`. All options are typed in `dist/types/index.d.ts`.
 
+- `frame: 'srcdoc'` is for pages whose Content-Security-Policy has `frame-src 'none'`, such as Tableau
+  data apps (Tableau Cloud serves them that way). The host fetches the extension's page and writes it
+  into the frame with `srcdoc`, with a `<base href>` to the extension's server and an in-memory
+  `localStorage` for sandboxes without `allow-same-origin`. The page's policy must allow the
+  extension's origin for scripts, styles and fetch. Configuration dialogs don't open in this mode.
+
 Releases are git tags (`v0.1.5`, …). Always pin a tag in production URLs.

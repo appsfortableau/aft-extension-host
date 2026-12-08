@@ -59,6 +59,13 @@ export type MountOptions = {
     onReady?: (info: ExtensionInfo & {
         canConfigure: boolean;
     }) => void;
+    /**
+     * How the extension's page gets into its iframe. "src" (default) loads it from `url`. "srcdoc"
+     * fetches the page and writes it into the frame, for pages whose Content-Security-Policy has
+     * frame-src 'none', such as Tableau data apps. The page's CSP must still allow the extension's
+     * origin for scripts, styles and fetch, and the extension's server must send CORS headers.
+     */
+    frame?: 'src' | 'srcdoc';
 };
 /** Reads <url>/encoding/encoding.json. */
 export declare function getEncodings(url: string): Promise<ExtensionInfo>;
@@ -70,6 +77,7 @@ export declare class ExtensionViz {
     private state;
     private dialogState;
     private iframe;
+    private page?;
     private dialog;
     private dialogFrame;
     private ready;
@@ -86,6 +94,7 @@ export declare class ExtensionViz {
     getSettings(): Settings;
     destroy(): void;
     private start;
+    private loadSrcdoc;
     private settingUp;
     private reportedCanConfigure?;
     private extensionSaved;
