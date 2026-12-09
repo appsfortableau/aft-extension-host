@@ -78,6 +78,8 @@ export declare class ExtensionViz {
     private dialogState;
     private iframe;
     private page?;
+    /** Tableau gives every extension instance its own id; so do we, per mount. */
+    private instanceId;
     private dialog;
     private dialogFrame;
     private ready;
