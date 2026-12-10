@@ -1,0 +1,22 @@
+Apps for Tableau Extension Host Licence
+
+Copyright (c) 2026 Infotopics | Apps for Tableau. All rights reserved.
+
+@appsfortableau/extension-host (the "Library") is proprietary software of Infotopics.
+
+You may use the Library, unmodified, only to run Apps for Tableau products (extensions made by
+Infotopics) inside your own Tableau data apps and web pages. You may copy it into such an app or
+page for that purpose, with this notice kept intact.
+
+You may not:
+- use the Library, or any part of it, with any extension or product other than Apps for Tableau
+  products;
+- modify, adapt, translate or create derivative works of the Library;
+- copy, distribute, sublicense, sell or otherwise make the Library available for any other
+  purpose, except as part of an app or page that uses it as permitted above;
+- reverse engineer or decompile the Library, except where applicable law expressly permits it.
+
+The Library is provided "as is", without warranty of any kind. Infotopics is not liable for any
+damage arising from its use.
+
+Questions: support@appsfortableau.com

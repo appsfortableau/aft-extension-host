@@ -1,6 +1,6 @@
 {
   "name": "@appsfortableau/extension-host",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Run Apps for Tableau extensions (SuperTables and friends) on any web page, without Tableau.",
   "type": "module",
   "main": "dist/extension-host.js",
@@ -19,5 +19,6 @@
     "type": "git",
     "url": "git+https://github.com/appsfortableau/aft-extension-host.git"
   },
-  "homepage": "https://github.com/appsfortableau/aft-extension-host#readme"
+  "homepage": "https://github.com/appsfortableau/aft-extension-host#readme",
+  "license": "SEE LICENSE IN LICENSE"
 }

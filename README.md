@@ -42,3 +42,9 @@ import { mount, getEncodings } from '@appsfortableau/extension-host';
   extension's origin for scripts, styles and fetch. Configuration dialogs don't open in this mode.
 
 Releases are git tags (`v0.1.5`, …). Always pin a tag in production URLs.
+
+## Licence
+
+Proprietary: see [LICENSE](LICENSE). The library may only be used, unmodified, to run Apps for
+Tableau products in your own data apps and web pages. Using it with other extensions, modifying it
+or redistributing it for another purpose is not allowed.
