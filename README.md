@@ -32,8 +32,13 @@ import { mount, getEncodings } from '@appsfortableau/extension-host';
 ```
 
 - `getEncodings(url)` returns the extension's encodings (which fields it takes).
-- `mount(el, options)` returns a viz with `setData`, `setMode`, `configure`, `getSettings` and
-  `destroy`. All options are typed in `dist/types/index.d.ts`.
+- `mount(el, options)` returns a viz with `setData`, `setMode`, `configure`, `getSettings`, `rowOf`
+  (the row behind a mark number of the extension) and `destroy`. All options are typed in `dist/types/index.d.ts`.
+- `formatted: (row, column) => text` gives the text to show for a cell (`$1,235`), and `worksheet` the name the
+  extension takes its worksheet to have. `columns` gives Tableau's own name, id and type of a column, and `selected` the rows
+  of the selected marks. Inside Tableau its theme, locale and the workbook's fonts are passed on by themselves.
+- A cell without a value (`null`) reaches the extension as in Tableau: value `%null%`, text `Null`. Before v0.1.11 it was an
+  empty value without a text. In `onFilter` it is the text `null`, as before.
 
 - `frame: 'srcdoc'` is for pages whose Content-Security-Policy has `frame-src 'none'`, such as Tableau
   data apps (Tableau Cloud serves them that way). The host fetches the extension's page and writes it

@@ -1,5 +1,11 @@
 export type Row = Record<string, string | number | boolean | null>;
 export type Settings = Record<string, unknown>;
+export type FieldInfo = Record<string, {
+    name?: string;
+    fieldId?: string;
+    dataType?: string;
+    [detail: string]: unknown;
+}>;
 export type Encoding = {
     id: string;
     name: string;
@@ -41,6 +47,26 @@ export type MountOptions = {
     fields?: Record<string, string | string[]>;
     /** Measure → aggregation shown in the extension (default "sum") */
     aggregations?: Record<string, string>;
+    /**
+     * The text to show for a cell, such as Tableau's "$1,235"; `row` is its place in `data`. Without it, or where it gives
+     * nothing, the extension gets the value as text. Read again with every `setData`.
+     */
+    formatted?: (row: number, column: string) => string | null | undefined;
+    /**
+     * What Tableau says of a column of `data`, for a page inside Tableau: its field from `getVisualSpecificationAsync`. The
+     * extension then gets the same name, id and type; what is left out is worked out from the rows. Read again with every `setData`.
+     */
+    columns?: FieldInfo;
+    /**
+     * The rows when only the selected marks count, or null when none is selected: Tableau gives an extension no others, unless
+     * it asks for `ignoreSelection`. Without this it always gets all rows.
+     */
+    selected?: () => Promise<{
+        data: Row[];
+        formatted?: MountOptions['formatted'];
+    } | null>;
+    /** What the extension takes its worksheet to be called (default "Data app") */
+    worksheet?: string;
     /** "authoring" shows the extension's configure option (default "viewing") */
     mode?: 'viewing' | 'authoring';
     /** Extension settings. They win over saved settings, so a change in code always shows. */
@@ -85,15 +111,21 @@ export declare class ExtensionViz {
     private ready;
     private settings;
     private data;
+    /** The rows the extension read last: all of them, or those of the selected marks. */
+    private given?;
     constructor(el: HTMLElement, info: ExtensionInfo, opts: MountOptions);
     /** Replace the rows (and optionally the field mapping); the extension re-reads them. */
     setData(rows: Row[], fields?: Record<string, string | string[]> | undefined): void;
+    /** What the extension takes its worksheet for: it only listens to news of that one. */
+    private get visualId();
     private pendingVisualData?;
     /** Switching mode reloads the extension, like reopening it in Tableau. */
     setMode(mode: 'viewing' | 'authoring'): void;
     /** Opens the extension's own configuration dialog (authoring mode only). */
     configure(): void;
     getSettings(): Settings;
+    /** The row behind a tuple id of the extension: it counts the rows it read last from 1, all of them or the selected ones. */
+    rowOf(tupleId: number): Row | undefined;
     destroy(): void;
     private start;
     private loadSrcdoc;
